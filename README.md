@@ -105,7 +105,7 @@ Value hierarchy, in order:
 4. Keep Outlook Classic and existing accounts.
 5. No Outlook add-in required.
 6. ReplyPort has no send function.
-7. One-time purchase.
+7. Free forever; one-time Pro upgrade.
 
 Homepage headline: "One AI conversation across your Outlook accounts." The first
 proof is the dark-mode Outlook screenshot (`assets/screens/outlook-drafts.*`).
