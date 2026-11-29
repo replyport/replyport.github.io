@@ -72,40 +72,68 @@
   <div class="wrap guide-layout">
     <nav class="guide-nav" aria-label="Connection guide sections">
       <p class="eyebrow">On this page</p>
-      <a href="#provider-listings">Connect from your AI app</a>
-      <a href="#availability">If the option is unavailable</a>
-      <a href="#compatibility">Other connection options</a>
+      <a href="#provider-listings">Connect your AI</a>
+      <a href="#readiness">When to test Search</a>
+      <a href="#advanced-setup">Other AI assistants and advanced setup</a>
     </nav>
 
     <article class="guide-copy">
       <section id="provider-listings">
-        <h2>Connect from the AI app you already use</h2>
-        <p>Start by checking the connector options shown in your current ChatGPT or Claude interface. Menus and feature availability can change, and documentation may not reflect every rollout.</p>
-        <label for="mcp-endpoint">ReplyPort MCP server URL</label>
-        <div class="instruction-row">
-          <input class="instruction" id="mcp-endpoint" type="url" value="https://replyport-mcp-prod.sergei-v-alexeev.workers.dev/mcp" readonly>
-          <button class="btn btn--secondary" id="copy-mcp-endpoint" type="button">Copy server URL</button>
+        <h2>Choose your AI assistant</h2>
+        <p>Use the connection option shown in the AI app you already use. You will review the server and approve access with that provider.</p>
+        <div class="ai-grid" aria-label="Connect ReplyPort to an AI assistant">
+          <article class="ai-card" aria-labelledby="chatgpt-connect-title">
+            <div class="ai-card__head"><h3 id="chatgpt-connect-title">ChatGPT</h3></div>
+            <p>Search approved Outlook mail and prepare unsent drafts.</p>
+            <button class="btn" id="connect-chatgpt" type="button">Connect to ChatGPT</button>
+            <p class="guide-source">Opens Plugins and copies the ReplyPort server URL for you to paste.</p>
+          </article>
+          <article class="ai-card" aria-labelledby="claude-connect-title">
+            <div class="ai-card__head"><h3 id="claude-connect-title">Claude</h3></div>
+            <p>Search approved Outlook mail and prepare unsent drafts.</p>
+            <button class="btn" id="connect-claude" type="button">Connect to Claude</button>
+            <p class="guide-source">Opens the custom connector form with ReplyPort’s name and URL filled in.</p>
+          </article>
         </div>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
-        <ol class="guide-steps" role="list">
-          <li class="guide-step"><div><h3>Add ReplyPort</h3><p>In the app&#8217;s settings or connectors area, choose the custom remote MCP or connector option shown in your interface and paste the URL above.</p></div></li>
-          <li class="guide-step"><div><h3>Connect Dropbox</h3><p>Complete OAuth and sign in to the same Dropbox account ReplyPort uses. Approve the ReplyPort App Folder access requested by the sign-in flow.</p></div></li>
-          <li class="guide-step"><div><h3>Wait for your mailbox</h3><p>You can configure the AI connection while ReplyPort synchronizes mail. Keep ReplyPort and Outlook Classic running. Wait until Control Centre says <strong>Up to date</strong> before trying Search.</p></div></li>
-          <li class="guide-step"><div><h3>Try a harmless Search</h3><p>Then enable ReplyPort for a conversation and ask it to find a message. ReplyPort can read approved mail and create unsent Outlook drafts; it has no Send tool.</p></div></li>
+        <div class="copy-fallback" id="chatgpt-copy-fallback" hidden>
+          <label for="chatgpt-server-url">ReplyPort server URL</label>
+          <div class="instruction-row">
+            <input class="instruction" id="chatgpt-server-url" type="url" value="https://mcp.replyport.workers.dev/mcp" readonly>
+            <button class="copy-button" id="copy-chatgpt-server-url" type="button">Copy server URL</button>
+          </div>
+        </div>
+        <p class="guide-callout">✓ Only approved mail. No automatic sending. You review and approve the connection with your AI provider.</p>
+        <ol class="guide-steps" id="readiness" role="list">
+          <li class="guide-step"><div><h3>Connect your AI</h3><p>Finish the provider’s sign-in and consent steps. Use the same Dropbox account that ReplyPort uses.</p></div></li>
+          <li class="guide-step"><div><h3>Wait for mail readiness</h3><p>You can connect while mail synchronizes. Keep ReplyPort and Outlook Classic running, and wait until Control Centre says <strong>Up to date</strong> before trying Search.</p></div></li>
+          <li class="guide-step"><div><h3>Try a harmless Search</h3><p>Ask your AI to find a message. Search is read-only. ReplyPort can create unsent Outlook drafts for you to review; it cannot send email.</p></div></li>
         </ol>
       </section>
 
-      <section id="availability" class="faq">
+      <section id="advanced-setup" class="faq faq--single">
         <details>
-          <summary>If the custom connector option is not available</summary>
-          <p>Check the current app&#8217;s connector settings and, for a managed workspace, its current administrator settings. Confirm what the interface actually allows before drawing conclusions from subscription documentation. If the direct remote MCP route is genuinely unavailable, see the <a class="link" href="#compatibility">other connection options</a>.</p>
-        </details>
-      </section>
-
-      <section id="compatibility" class="faq">
-        <details>
-          <summary>Other connection options</summary>
-          <p>For an AI app that cannot use remote MCP, ReplyPort retains its Dropbox compatibility workflow. Open Control Centre and choose <strong>Advanced actions &#8594; Dropbox compatibility setup</strong>, or follow the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</p>
+          <summary>Other AI assistants and advanced setup</summary>
+          <p>Start by checking the options actually shown in your AI app. Features can roll out before subscription documentation is updated. Discuss account or plan restrictions only if the custom connection is genuinely unavailable there.</p>
+          <h3>Copy setup instructions for your AI</h3>
+          <p>These brief instructions guide your AI through the current interface and remind it to wait for mail readiness before testing.</p>
+          <textarea class="instruction" id="ai-setup-prompt" rows="8" readonly>Help me connect ReplyPort (RP) to the AI app I am using. First check the interface and connection options actually available to me; feature rollouts can precede subscription documentation.
+ReplyPort searches and reads only Outlook mail I approved and creates unsent Outlook drafts for me to review. It cannot send mail. Keep ReplyPort and Outlook Classic running.
+Use the current custom remote MCP option. Server URL: https://mcp.replyport.workers.dev/mcp
+Sign in to the same Dropbox account ReplyPort uses and review and approve the requested ReplyPort App Folder access. Do not ask for my password, tokens or email content.
+I can configure the connection while mail synchronizes. Do not test Search until ReplyPort Control Centre says the mailbox is Up to date. Then guide me through one harmless read-only Search. Discuss plans only if this route is genuinely unavailable in the interface I can access; do not provide a plan comparison unless I ask.</textarea>
+          <div class="instruction-actions">
+            <button class="copy-button" id="copy-ai-setup-prompt" type="button">Copy AI setup instructions</button>
+          </div>
+          <h3>Manual remote MCP</h3>
+          <label for="mcp-endpoint">ReplyPort server URL</label>
+          <div class="instruction-row">
+            <input class="instruction" id="mcp-endpoint" type="url" value="https://mcp.replyport.workers.dev/mcp" readonly>
+            <button class="btn btn--secondary" id="copy-mcp-endpoint" type="button">Copy server URL</button>
+          </div>
+          <p>In your AI app’s Plugins or Connectors settings, choose its custom remote MCP option, paste the URL and follow the provider’s authentication and consent steps. Claude’s sign-in screen may discard prefilled connector details; if so, reopen the Connect to Claude button above after signing in.</p>
+          <h3>If the custom connector option is unavailable</h3>
+          <p>Check what the current interface allows and, for a managed workspace, its administrator settings before drawing conclusions from subscription documents. If remote MCP is genuinely unavailable, use <strong>Advanced actions → Dropbox compatibility setup</strong> in Control Centre or follow the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</p>
         </details>
       </section>
     </article>
@@ -146,26 +174,83 @@
 </footer>
 <script>
 (() => {
-  const button = document.getElementById('copy-mcp-endpoint');
   const endpoint = document.getElementById('mcp-endpoint');
+  const chatgpt = document.getElementById('connect-chatgpt');
+  const claude = document.getElementById('connect-claude');
+  const prompt = document.getElementById('ai-setup-prompt');
+  const copyPrompt = document.getElementById('copy-ai-setup-prompt');
+  const copyEndpoint = document.getElementById('copy-mcp-endpoint');
+  const chatgptFallback = document.getElementById('chatgpt-copy-fallback');
+  const chatgptServerUrl = document.getElementById('chatgpt-server-url');
+  const copyChatgptServerUrl = document.getElementById('copy-chatgpt-server-url');
   const status = document.getElementById('copy-status');
-  if (!button || !endpoint || !status) return;
-  button.addEventListener('click', async () => {
+  if (!endpoint || !status) return;
+  const writeClipboard = async (value) => {
     try {
       if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(endpoint.value);
-      } else {
-        endpoint.focus();
-        endpoint.select();
-        document.execCommand('copy');
-        endpoint.setSelectionRange(0, 0);
+        await navigator.clipboard.writeText(value);
+        return true;
       }
-      status.textContent = 'Server URL copied.';
-    } catch (error) {
-      endpoint.focus();
-      endpoint.select();
-      status.textContent = 'Copy was unavailable. Select the URL above and copy it.';
+    } catch (_) {}
+    return false;
+  };
+  const copyFromField = (field) => {
+    if (!field) return false;
+    field.focus();
+    field.select();
+    const copied = document.execCommand('copy');
+    if (copied) field.setSelectionRange(0, 0);
+    return copied;
+  };
+  const copyValue = async (value, field) => {
+    if (await writeClipboard(value)) return true;
+    return copyFromField(field);
+  };
+
+  if (chatgpt) chatgpt.addEventListener('click', () => {
+    // Start the clipboard write under the click activation before Plugins can take focus.
+    const copyPromise = writeClipboard(endpoint.value);
+    window.open('https://chatgpt.com/plugins', '_blank', 'noopener,noreferrer');
+    copyPromise.then(copied => {
+      if (copied) {
+        if (chatgptFallback) chatgptFallback.hidden = true;
+        status.textContent = 'Server URL copied. In Plugins, choose + → Add custom MCP server and paste it.';
+      } else {
+        if (chatgptFallback) chatgptFallback.hidden = false;
+        status.textContent = 'Clipboard access was unavailable. Copy the server URL below, then paste it into Plugins.';
+      }
+    });
+  });
+
+  if (claude) claude.addEventListener('click', () => {
+    const url = new URL('https://claude.ai/customize/connectors');
+    url.searchParams.set('modal', 'add-custom-connector');
+    url.searchParams.set('connectorName', 'ReplyPort');
+    url.searchParams.set('connectorUrl', endpoint.value);
+    window.open(url.toString(), '_blank', 'noopener,noreferrer');
+    status.textContent = 'Review the prefilled ReplyPort connector, then sign in and approve access.';
+  });
+
+  if (copyEndpoint) copyEndpoint.addEventListener('click', async () => {
+    const copied = await copyValue(endpoint.value, endpoint);
+    status.textContent = copied ? 'Server URL copied.' : 'Copy was unavailable. Select the URL and copy it.';
+  });
+
+  if (copyPrompt && prompt) copyPrompt.addEventListener('click', async () => {
+    const copied = await copyValue(prompt.value, prompt);
+    status.textContent = copied ? 'AI setup instructions copied.' : 'Copy was unavailable. Select the instructions and copy them.';
+  });
+
+  if (copyChatgptServerUrl && chatgptServerUrl) copyChatgptServerUrl.addEventListener('click', async () => {
+    const copied = await writeClipboard(chatgptServerUrl.value);
+    if (copied) {
+      status.textContent = 'Server URL copied. Return to Plugins and paste it.';
+      return;
     }
+    const selected = copyFromField(chatgptServerUrl);
+    status.textContent = selected
+      ? 'Server URL copied. Return to Plugins and paste it.'
+      : 'The server URL is selected. Press Ctrl+C, then paste it into Plugins.';
   });
 })();
 </script>
