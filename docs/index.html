@@ -266,7 +266,7 @@
         <p class="eyebrow">Working with your AI</p>
         <h2>How your AI connects to ReplyPort</h2>
         <p>ReplyPort and your AI never talk to each other directly. They meet in one place: ReplyPort&#8217;s dedicated App Folder in your Dropbox. ReplyPort reaches it through the Dropbox desktop app on your PC. Your AI reaches the same folder through its own connection to your Dropbox account.</p>
-        <p class="docs-callout"><strong>Manual ReplyPort MCP connection is available.</strong> Connect through the public OAuth-protected endpoint using the <a class="link" href="../connect/">AI connection guide</a>. It accesses the same user-controlled Dropbox App Folder; Outlook work continues to run on the local Windows PC. For apps without remote MCP, use the older Dropbox compatibility workflow.</p>
+        <p class="docs-callout"><strong>Manual ReplyPort MCP connection is available.</strong> Connect through the public OAuth-protected endpoint using the <a class="link" href="../connect/">AI connection guide</a>. It accesses the same user-controlled Dropbox App Folder; Outlook work continues to run on the local Windows PC. For apps without remote MCP, use the direct Dropbox setup.</p>
         <p class="docs-callout"><strong><code>/Apps/ReplyPort</code> is the usual account-visible Dropbox App Folder path, not a path on your computer.</strong> Dropbox may assign a suffix, for example <code>/Apps/ReplyPort (1)</code>. Copy the setup prompt from Control Centre for the exact path; do not guess from these examples. If an AI says it has no local file tools, or suggests installing a desktop app, ask it to use its Dropbox connection instead. A failed ordinary file search does not mean Dropbox is disconnected.</p>
         <h3>What your AI needs permission to do</h3>
         <div class="docs-table-wrap">
@@ -296,7 +296,7 @@
         <p>The current Store app uses Dropbox&#8217;s dedicated App Folder. In the connected Dropbox account it normally appears as <code>/Apps/ReplyPort</code>. Dropbox can assign a different display name, such as <code>/Apps/ReplyPort (1)</code>. The App Folder itself is ReplyPort&#8217;s storage root; there is no nested <code>/ReplyPort</code> folder. The manifest, instructions, formats and mailbox folders are inside that App Folder. Paths in the manifest and formats are relative to it.</p>
         <p><strong>Use the folder your own ReplyPort uses, not the name in an example.</strong> To find it:</p>
         <ul>
-          <li>Control Centre&#8217;s <em>Copy setup prompt</em> names the exact account-visible path for this installation.</li>
+          <li>Control Centre&#8217;s <em>Copy setup instructions</em> names the exact account-visible path for this installation.</li>
           <li>From the tray, choose <em>Advanced / support</em> and then <em>Open storage root</em>.</li>
           <li>It is the folder that contains <code>BRIDGE_MANIFEST.json</code> and <code>SETUP.md</code>.</li>
         </ul>
@@ -313,9 +313,9 @@
         <p>If instructions saved in your AI still name the old Dropbox-root <code>/ReplyPort</code> path, replace them with the generated text from Control Centre. Do this even if your App Folder has the usual name.</p>
         <p>ReplyPort derives the App Folder path from its local Dropbox binding, never from anything an AI or an email can write. ReplyPort cannot see which Dropbox account an AI is linked to, so the AI is told to report a missing folder or a wrong account precisely.</p>
         <h3>Saved AI instructions are yours to update</h3>
-        <p>The permanent instructions live inside your AI account, in ChatGPT&#8217;s custom instructions, Claude&#8217;s instructions or the equivalent. ReplyPort cannot see them and cannot change them. When ReplyPort&#8217;s instructions change in a new release, the copies in your AI do not change by themselves: open Control Centre, choose <em>Other setup options&#8230;</em> and then <em>Copy permanent instructions</em>, and replace the old text in your AI&#8217;s settings.</p>
+        <p>The permanent instructions live inside your AI account, in ChatGPT&#8217;s custom instructions, Claude&#8217;s instructions or the equivalent. ReplyPort cannot see them and cannot change them. When ReplyPort&#8217;s instructions change in a new release, the copies in your AI do not change by themselves: open Control Centre, choose <em>Connect your AI → More connection options → Connect using Dropbox directly → Copy permanent instructions</em>, and replace the old text in your AI&#8217;s settings.</p>
         <h3>The setup test</h3>
-        <p>The optional Dropbox compatibility prompt asks your AI to read <code>SETUP.md</code> in the exact App Folder and run exactly one harmless search. It creates no draft and does not summarise any mail. The AI reports <strong>Ready</strong> only after ReplyPort&#8217;s matching search result has arrived, even if that result found no messages. For this older setup path, see the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</p>
+        <p>The optional direct Dropbox setup prompt asks your AI to read <code>SETUP.md</code> in the exact App Folder and run exactly one harmless search. It creates no draft and does not summarise any mail. The AI reports <strong>Ready</strong> only after ReplyPort&#8217;s matching search result has arrived, even if that result found no messages. For this alternative, see the <a class="link" href="../setup/">direct Dropbox setup guide</a>.</p>
       </section>
 
       <section id="workflows">
@@ -761,7 +761,7 @@
           <li><strong>Mail copying.</strong> A separate approval for each mailbox, with the option to include email attachments. Turn it on here for every mailbox you want the AI to search, or choose <em>Not now</em> to leave mail copying off and turn it on later from its card. Folder scope can be adjusted in Control Centre.</li>
           <li><strong>First scan.</strong> ReplyPort copies eligible mail for each mailbox&#8217;s chosen history period in the background, one mailbox at a time. First run does not wait for it; search reports incomplete coverage until the first scan has finished.</li>
         </ol>
-        <p>Connect an eligible AI app using the <a class="link" href="../connect/">AI connection guide</a>. It covers the current OAuth-protected MCP route and provider account requirements. Apps without remote MCP can use the older Dropbox connector flow from Control Centre&#8217;s <strong>Advanced actions</strong>; that route is described in the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</p>
+        <p>Connect an eligible AI app using the <a class="link" href="../connect/">AI connection guide</a>. It covers the current OAuth-protected MCP route and provider account requirements. Apps without remote MCP can use the direct Dropbox connector flow from Control Centre&#8217;s <strong>Connect your AI → More connection options → Connect using Dropbox directly</strong>; that route is described in the <a class="link" href="../setup/">direct Dropbox setup guide</a>.</p>
         <p class="note">Searching existing mail needs the first scan to have finished. Creating new messages does not.</p>
         <p>If first run is interrupted after ReplyPort has saved its configuration, see <a class="link" href="#recovery">Upgrades, moved folders and recovery</a>.</p>
       </section>
@@ -806,7 +806,7 @@
           <li>turn <strong>Include email attachments</strong> on or off per mailbox;</li>
           <li>restrict a mailbox to replies only (Advanced);</li>
           <li>connect another Outlook account (<em>Add mailbox</em>);</li>
-          <li>copy the AI setup prompt (<em>Copy setup prompt</em>), or, under <em>Other setup options&#8230;</em>, copy the permanent instructions or view the setup guide;</li>
+          <li>open <em>Connect your AI</em> to connect ChatGPT or Claude, or use <em>More connection options</em> for guided setup or a direct Dropbox connection;</li>
           <li>see <em>AI request write</em>, which shows <em>Request write observed</em> once ReplyPort has seen a request file written by your AI;</li>
           <li>run <em>Repair</em> when ReplyPort reports a problem it can fix;</li>
           <li>remove ReplyPort (<em>Remove ReplyPort&#8230;</em>).</li>
@@ -1009,7 +1009,7 @@
           <div><dt>The AI cannot see the ReplyPort folder</dt>
           <dd>Connect Dropbox to that AI product, and make sure it is the Dropbox account that holds the <code>ReplyPort</code> folder. Installing Dropbox on the PC does not give an AI access.</dd></div>
           <div><dt>The AI says it has no local file tools, or looks for a folder on your computer</dt>
-          <dd>For current AI apps, follow the <a class="link" href="../connect/">AI connection guide</a> and sign in to the same Dropbox account when OAuth asks. For an app without remote MCP, use the Dropbox connector workflow in the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</dd></div>
+          <dd>For current AI apps, follow the <a class="link" href="../connect/">AI connection guide</a> and sign in to the same Dropbox account when OAuth asks. For an app without remote MCP, use the Dropbox connector workflow in the <a class="link" href="../setup/">direct Dropbox setup guide</a>.</dd></div>
           <div><dt>My App Folder has a different name</dt>
           <dd>Use the exact account-visible path in Control Centre&#8217;s generated setup prompt; see <a class="link" href="#which-folder">Which Dropbox folder</a>. Dropbox can assign a suffix such as <code>/Apps/ReplyPort (1)</code>. If saved AI instructions still name the old Dropbox-root <code>/ReplyPort</code>, replace them with the current text from Control Centre.</dd></div>
           <div><dt>Setup stopped partway and now cannot finish</dt>
@@ -1121,8 +1121,8 @@
 
         <h3>Hosted MCP connection <span class="st st--yes">Available</span></h3>
         <p>ReplyPort&#8217;s public HTTPS MCP endpoint is available for manual connection by compatible AI apps. OAuth sign-in authorizes the Dropbox account used by ReplyPort. The service reads and writes ReplyPort App Folder data; the local Windows worker remains the Outlook executor. Follow the <a class="link" href="../connect/">AI connection guide</a>. Public ChatGPT and Claude directory listings are pending.</p>
-        <h3>Dropbox compatibility setup</h3>
-        <p>For an AI app without remote MCP support, use the older Dropbox connector workflow from Control Centre&#8217;s <strong>Advanced actions</strong> menu or the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</p>
+        <h3>Connect using Dropbox directly</h3>
+        <p>For an AI app without remote MCP support, use the direct Dropbox connector workflow from Control Centre&#8217;s <strong>Connect your AI → More connection options → Connect using Dropbox directly</strong> menu or the <a class="link" href="../setup/">direct Dropbox setup guide</a>.</p>
 
         <h3>Records</h3>
         <p>Every record is a strict JSON file with a declared type, protocol version and schema hash. The manifest lists the SHA-256 hash of every schema; a record whose hash does not match is rejected. Records that ReplyPort writes go to a temporary file in the same folder and are renamed into place, so a reader never sees a partial file.</p>
