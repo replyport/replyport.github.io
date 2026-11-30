@@ -74,7 +74,7 @@
       <p class="eyebrow">On this page</p>
       <a href="#provider-listings">Connect your AI</a>
       <a href="#readiness">When to test Search</a>
-      <a href="#advanced-setup">Other AI assistants and advanced setup</a>
+      <a href="#advanced-setup">More connection options</a>
     </nav>
 
     <article class="guide-copy">
@@ -86,13 +86,13 @@
             <div class="ai-card__head"><h3 id="chatgpt-connect-title">ChatGPT</h3></div>
             <p>Search approved Outlook mail and prepare unsent drafts.</p>
             <button class="btn" id="connect-chatgpt" type="button">Connect to ChatGPT</button>
-            <p class="guide-source">Opens Plugins and copies the ReplyPort server URL for you to paste.</p>
+            <p class="guide-source">Opens Plugins and copies the ReplyPort server URL. Choose Add → Add custom MCP server, paste the URL, enter ReplyPort as the name, keep OAuth and follow the sign-in steps.</p>
           </article>
           <article class="ai-card" aria-labelledby="claude-connect-title">
             <div class="ai-card__head"><h3 id="claude-connect-title">Claude</h3></div>
             <p>Search approved Outlook mail and prepare unsent drafts.</p>
             <button class="btn" id="connect-claude" type="button">Connect to Claude</button>
-            <p class="guide-source">Opens the custom connector form with ReplyPort’s name and URL filled in.</p>
+            <p class="guide-source">Opens the custom connector form with ReplyPort’s name and URL filled in. Review the details, add the connector and connect through Dropbox.</p>
           </article>
         </div>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
@@ -106,24 +106,25 @@
         <p class="guide-callout">✓ Only approved mail. No automatic sending. You review and approve the connection with your AI provider.</p>
         <ol class="guide-steps" id="readiness" role="list">
           <li class="guide-step"><div><h3>Connect your AI</h3><p>Finish the provider’s sign-in and consent steps. Use the same Dropbox account that ReplyPort uses.</p></div></li>
-          <li class="guide-step"><div><h3>Wait for mail readiness</h3><p>You can connect while mail synchronizes. Keep ReplyPort and Outlook Classic running, and wait until Control Centre says <strong>Up to date</strong> before trying Search.</p></div></li>
-          <li class="guide-step"><div><h3>Try a harmless Search</h3><p>Ask your AI to find a message. Search is read-only. ReplyPort can create unsent Outlook drafts for you to review; it cannot send email.</p></div></li>
+          <li class="guide-step"><div><h3>Wait until your mailbox is up to date</h3><p>You can connect while mail synchronizes. Keep ReplyPort and Outlook Classic running, and wait until Control Centre says <strong>Up to date</strong> before trying Search.</p></div></li>
+          <li class="guide-step"><div><h3>Test your connection</h3><p>Ask your AI to find your three most recent Outlook emails. This is a read-only test. ReplyPort can create unsent Outlook drafts for you to review; it cannot send email.</p></div></li>
         </ol>
       </section>
 
       <section id="advanced-setup" class="faq faq--single">
         <details>
-          <summary>Other AI assistants and advanced setup</summary>
+          <summary>More connection options</summary>
           <p>Start by checking the options actually shown in your AI app. Features can roll out before subscription documentation is updated. Discuss account or plan restrictions only if the custom connection is genuinely unavailable there.</p>
-          <h3>Copy setup instructions for your AI</h3>
-          <p>These brief instructions guide your AI through the current interface and remind it to wait for mail readiness before testing.</p>
+          <h3>Let your AI guide you</h3>
+          <p>Copy these instructions into a new AI chat for help connecting ReplyPort.</p>
           <textarea class="instruction" id="ai-setup-prompt" rows="8" readonly>Help me connect ReplyPort (RP) to the AI app I am using. First check the interface and connection options actually available to me; feature rollouts can precede subscription documentation.
 ReplyPort searches and reads only Outlook mail I approved and creates unsent Outlook drafts for me to review. It cannot send mail. Keep ReplyPort and Outlook Classic running.
 Use the current custom remote MCP option. Server URL: https://mcp.replyport.workers.dev/mcp
+Authentication: OAuth with automatic client registration and PKCE. No client ID, client secret or API key is needed. In Outlook email requests, RP means ReplyPort; unrelated uses of RP do not invoke it.
 Sign in to the same Dropbox account ReplyPort uses and review and approve the requested ReplyPort App Folder access. Do not ask for my password, tokens or email content.
 I can configure the connection while mail synchronizes. Do not test Search until ReplyPort Control Centre says the mailbox is Up to date. Then guide me through one harmless read-only Search. Discuss plans only if this route is genuinely unavailable in the interface I can access; do not provide a plan comparison unless I ask.</textarea>
           <div class="instruction-actions">
-            <button class="copy-button" id="copy-ai-setup-prompt" type="button">Copy AI setup instructions</button>
+            <button class="copy-button" id="copy-ai-setup-prompt" type="button">Copy setup instructions</button>
           </div>
           <h3>Manual remote MCP</h3>
           <label for="mcp-endpoint">ReplyPort server URL</label>
@@ -132,8 +133,10 @@ I can configure the connection while mail synchronizes. Do not test Search until
             <button class="btn btn--secondary" id="copy-mcp-endpoint" type="button">Copy server URL</button>
           </div>
           <p>In your AI app’s Plugins or Connectors settings, choose its custom remote MCP option, paste the URL and follow the provider’s authentication and consent steps. Claude’s sign-in screen may discard prefilled connector details; if so, reopen the Connect to Claude button above after signing in.</p>
-          <h3>If the custom connector option is unavailable</h3>
-          <p>Check what the current interface allows and, for a managed workspace, its administrator settings before drawing conclusions from subscription documents. If remote MCP is genuinely unavailable, use <strong>Advanced actions → Dropbox compatibility setup</strong> in Control Centre or follow the <a class="link" href="../setup/">Dropbox compatibility guide</a>.</p>
+          <h3>Connect using Dropbox directly</h3>
+          <p>If your AI cannot connect to ReplyPort directly, or you prefer to use its Dropbox connector, open <strong>Connect your AI → More connection options → Connect using Dropbox directly</strong> in Control Centre.</p>
+          <p><a class="btn btn--secondary" href="../setup/">View detailed setup guide</a></p>
+          <p class="guide-source">On older ReplyPort versions, look for Other AI assistants and advanced setup, then Dropbox compatibility setup.</p>
         </details>
       </section>
     </article>
@@ -159,7 +162,7 @@ I can configure the connection while mail synchronizes. Do not test Search until
     <nav class="foot__col" aria-label="Connect">
       <h2 class="eyebrow">Connect</h2>
       <a href="./" aria-current="page">Connect AI</a>
-      <a href="../setup/">Dropbox compatibility</a>
+      <a href="../setup/">Connect using Dropbox directly</a>
       <a href="https://apps.microsoft.com/detail/9PPGN3H4QGJJ">Microsoft Store</a>
     </nav>
     <nav class="foot__col" aria-label="Company">
@@ -214,7 +217,7 @@ I can configure the connection while mail synchronizes. Do not test Search until
     copyPromise.then(copied => {
       if (copied) {
         if (chatgptFallback) chatgptFallback.hidden = true;
-        status.textContent = 'Server URL copied. In Plugins, choose + → Add custom MCP server and paste it.';
+        status.textContent = 'Server URL copied. In Plugins, choose Add → Add custom MCP server and paste it.';
       } else {
         if (chatgptFallback) chatgptFallback.hidden = false;
         status.textContent = 'Clipboard access was unavailable. Copy the server URL below, then paste it into Plugins.';
