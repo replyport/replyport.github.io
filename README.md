@@ -18,7 +18,7 @@ index.html                 the home page
 ai-multiple-outlook-accounts/index.html   landing page: AI across several Outlook accounts
 ai-for-outlook-classic/index.html         landing page: ways to use AI with Outlook Classic
 connect/index.html         current AI connection guide
-setup/index.html           legacy Dropbox compatibility guide
+setup/index.html           optional Dropbox compatibility guide
 setup/*.txt                plain-text compatibility bootstrap downloads
 docs/index.html            technical documentation / product reference
 assets/site.css            the only stylesheet
@@ -77,17 +77,19 @@ installs are measured separately in Microsoft Partner Center.
 
 ## AI connection guides
 
-The current AI connection guide at [`connect/`](connect/) documents the manually
-available OAuth-protected MCP connection, provider account requirements and the
-pending ChatGPT/Claude public directory listings. The homepage links here instead
-of maintaining its own setup instructions.
+The current guide at [connect/](connect/) covers the direct PC connection
+(default in 0.4.2 / Store 1.2.2.0), optional Dropbox authorization, custom
+connector pairing, readiness and troubleshooting. Direct mode needs no
+Dropbox account and does not transfer AI attachment files; native Outlook
+forwarding retains original attachments.
 
-The older Dropbox compatibility workflow remains at [`setup/`](setup/), for apps
-that cannot use remote MCP. `setup/setup-prompt.txt` matches the copyable prompt
-in Control Centre and on that page. The older
-`chatgpt.txt` and `claude.txt` URLs retain the same prompt for existing links.
-`agent-context.txt` redirects readers to the current guide; it is not an operating
-protocol. Keep these download URLs working and do not invent setup instructions.
+[setup/](setup/) applies only to Dropbox-configured installations using an
+AI-owned Dropbox connector. Prefer the exact path-specific Control Centre
+prompt; the public download files are matching path-placeholder templates.
+Keep older download URLs working. Changing connection type requires fresh
+installation and setup, not an in-place switch.
+
+General Store acquisition remains restricted during final customer acceptance.
 
 ## Positioning
 
@@ -156,15 +158,13 @@ Layout tokens worth knowing: `--content` 1240px, `--gutter` 36px,
    beats beside the film and its written version. The hero's "Watch the
    38-second film" button links here; keep the `#film` anchor stable.
 6. How it works (`#how`) — five steps, ending with the person pressing Send.
-7. Data flow (`#data`) — what runs on the PC, what goes to Dropbox, what the AI sees.
+7. Data flow (`#data`) — what runs on the PC, the hosted relay, optional Dropbox, and what the AI sees.
 8. Requirements and fit (`#windows`) — needs, accounts and mail limits, not-a-fit
    list, policy note, Store CTA and price.
 9. Questions (`#faq`) — fair "when to use ReplyPort" note and short FAQ.
 10. Shared footer — product, guides and company links, plus affiliation notice.
-11. Setup page — prerequisites, three steps, fallback prompt and troubleshooting.
-12. Privacy page — full data-handling disclosures and contact information. It
-    states that Dropbox is the required storage provider in the current release;
-    change it, and its effective date, if another provider ships.
+11. Setup page — prerequisites, compatibility prompt and troubleshooting for Dropbox-configured installations.
+12. Privacy page — disclosures for default direct mode, optional Dropbox, hosted relay authentication metadata, retention and third-party processing.
 13. Docs page — the technical reference: feature status, architecture, AI
     workflows, mailbox routing, mirroring and folder coverage, attachments,
     safety model, lifecycle, privacy summary, limitations, roadmap,
@@ -217,11 +217,13 @@ ReplyPort validates locally and creates real Outlook drafts; no ReplyPort send
 path; only the person sends; AI-provider-neutral architecture; Microsoft Store is
 the only public install route.
 
-AI is bring-your-own and provider-neutral; storage is not. The current version
-uses Dropbox only, so say "Dropbox" wherever the copy is about where mail is
-copied, what the AI connects to or which policies apply. Do not write "your
-storage" or "selected storage" in marketing copy, or imply other storage
-providers are supported.
+AI is bring-your-own and provider-neutral. Direct mode is the default local
+exchange with an authenticated Cloudflare relay; optional Dropbox mode uses
+the dedicated App Folder. Distinguish transient data transport from storage:
+the AI receives requested content and the service retains operational metadata.
+Free includes one mailbox, last 30 days and Inbox/Sent; Pro expands the scope.
+Direct mode supports native Forward but no AI attachment-file transfer.
+Keep acquisition restrictions explicit until launch is authorized.
 
 Do not add: user counts, draft counts, install time, download size, unsupported
 compatibility claims, or any implication of endorsement by Microsoft, OpenAI or
@@ -231,7 +233,7 @@ reads as bypassing an employer's or university's policy is not.
 ## Maintaining the documentation page
 
 `docs/index.html` must describe what Store users can rely on, derived from the
-current MailBridge source, `PROTOCOL.md`, `AGENT_CONTEXT.md`, release records and
+current ReplyPort source, `PROTOCOL.md`, `AGENT_CONTEXT.md`, release records and
 open issues, not from memory or intent.
 
 - **Version and review date** appear in the *Documentation status* panel at the
@@ -252,8 +254,12 @@ open issues, not from memory or intent.
   copying*, *Upgrades, moved folders and recovery*, *ZIP files*, then the setup
   page. Mail-copying and folder wording on `setup/index.html` describes the
   current public release. Move shipped items out of the roadmap.
-- The Dropbox compatibility page and the three `setup/*.txt` downloads must match the setup
-  prompt in Control Centre's `AiSetupText.cs` exactly.
+- Keep the Dropbox compatibility page and its plain-text template downloads
+  equivalent and explicitly scoped to Dropbox-configured installations. The
+  actual path-specific prompt comes from Control Centre, never a guessed name.
+- Review home, both landing pages, direct pairing, Free/Pro, attachments,
+  privacy, troubleshooting and removal together. Label retained earlier
+  screenshots of Dropbox workflows honestly.
 - Do not publish private issue numbers, private paths, mailbox addresses, test
   identities, keys or token material. Explaining the HMAC/idempotency design
   conceptually is fine.
@@ -261,7 +267,7 @@ open issues, not from memory or intent.
 ## Product source
 
 The canonical product intent and trust boundaries live in the private
-`MailBridge` engineering repository — `AGENT_CONTEXT.md`, `PROTOCOL.md` and the
+`ReplyPort` engineering repository — `AGENT_CONTEXT.md`, `PROTOCOL.md` and the
 `docs/` acceptance and architecture notes.
 
 ## Local preview

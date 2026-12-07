@@ -76,13 +76,14 @@
       <aside class="guide-boundary" aria-label="In short">
         <p class="eyebrow">In short</p>
         <ul>
-          <li>Search every account you enable, in one conversation.</li>
+          <li>Search every account you enable in one conversation with Pro (Free: one mailbox).</li>
           <li>A reply is created in the account that received the message.</li>
           <li>A new message comes from the account named in the request.</li>
           <li>Each draft has that account&#8217;s own signature.</li>
           <li>ReplyPort has no send function. You send from Outlook.</li>
         </ul>
         <p><a class="btn" href="https://apps.microsoft.com/detail/9PPGN3H4QGJJ">View Microsoft Store listing</a></p>
+        <p class="meta">Store acquisition remains restricted while final customer acceptance is in progress.</p>
         <p class="meta">Windows 11 &#183; Outlook Classic &#183; Free forever &#183; Pro US$39.99 one-time upgrade</p>
       </aside>
     </div>
@@ -162,9 +163,9 @@
         <h2>Choosing which accounts to connect</h2>
         <ul>
           <li>You choose which Outlook accounts to connect, and approve mail copying separately for each one. Mail copying is off until you approve it.</li>
-          <li>Accounts added to Outlook later can be connected with <strong>Add mailbox</strong> in Control Centre.</li>
-          <li>Inbox and Sent Items are the default folder scope. In Control Centre you can approve all ordinary folders or select specific folders for each mailbox. Accounts connected before version 0.3.12 are not widened automatically.</li>
-          <li>Copying of email attachments is a separate setting for each account, off by default.</li>
+          <li>With Pro, accounts added to Outlook later can be connected with <strong>Add mailbox</strong> in Control Centre.</li>
+          <li>Free includes one mailbox and Inbox/Sent. Pro lets you approve all eligible ordinary folders or selected folders per mailbox. Updates never broaden consent.</li>
+          <li>Attachment copying is separately approved, optional and available only in Dropbox mode. Direct mode supports native forwarding with original attachments, not AI file transfer.</li>
           <li>Any account can be restricted to replies only, so your AI cannot start new messages from it.</li>
         </ul>
       </section>
@@ -172,13 +173,13 @@
       <section id="limits">
         <h2>Limits to know</h2>
         <ul>
-          <li>Free includes the last 30 days. Pro can use 30 days, 90 days, 12 months or 24 months per mailbox. Deleted Items, Junk Email, Drafts, Outbox, shared mailboxes, PST files and Online Archive are not copied.</li>
+          <li>Free includes one mailbox, 30 days and Inbox/Sent Items. Pro includes multiple mailboxes, 30 days, 90 days, 12 months or 24 months and approved custom folders. Deleted Items, Junk Email, Drafts, Outbox, shared mailboxes, PST files and Online Archive are not copied.</li>
           <li>Tested with Microsoft 365 work or school accounts and personal Outlook.com accounts in Outlook Classic. IMAP, POP and on-premises Exchange accounts have not been verified.</li>
           <li>Shared or delegated mailboxes are not included unless they are set up as their own account.</li>
           <li>Outlook Classic must be open for drafts to be created. New Outlook is not supported.</li>
-          <li>To let your AI read mail, ReplyPort copies it from the accounts you approve to your Dropbox. Dropbox and your AI provider process it under their own terms. See <a class="link" href="../#data">Data flow</a> and the <a class="link" href="../privacy/">Privacy policy</a>.</li>
+          <li>Direct mode keeps approved mail copies on your PC and relays requested information to your AI. Optional Dropbox mode synchronizes those copies to the App Folder. Each service has its own data policies. See <a class="link" href="../#data">Data flow</a> and the <a class="link" href="../privacy/">Privacy policy</a>.</li>
         </ul>
-        <p class="guide-callout">Use ReplyPort only if your organisation permits copying this mail to Dropbox and using it with your AI service. ReplyPort does not need an Outlook add-in, but your organisation&#8217;s device, Dropbox and AI-use policies still apply.</p>
+        <p class="guide-callout">Use ReplyPort only where your organisation permits local copying and the external AI service you choose. Its Dropbox policies also apply if you select optional Dropbox setup.</p>
         <p>Full requirements are on the <a class="link" href="../#windows">home page</a>; the <a class="link" href="../docs/#mailboxes">documentation</a> describes mailbox routing in detail.</p>
       </section>
     </article>

@@ -1,6 +1,3 @@
-ReplyPort setup has changed.
+ReplyPort uses direct PC pairing by default. For current MCP setup, use https://replyport.github.io/connect/ .
 
-For current setup instructions, use:
-https://replyport.github.io/setup/
-
-This file is retained for older links. Do not use older /MailBridge or Dropbox-root /ReplyPort setup instructions. Current ReplyPort uses its dedicated Dropbox App Folder; copy the exact setup prompt from Control Centre.
+For an installation already configured with the optional Dropbox App Folder, use https://replyport.github.io/setup/ and the exact setup prompt from Control Centre. Do not use older /MailBridge or Dropbox-root /ReplyPort instructions. This file is not the operating protocol.

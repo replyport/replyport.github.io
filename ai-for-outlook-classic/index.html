@@ -83,6 +83,7 @@
           <li>ReplyPort has no send function.</li>
         </ul>
         <p><a class="btn" href="https://apps.microsoft.com/detail/9PPGN3H4QGJJ">View Microsoft Store listing</a></p>
+        <p class="meta">Store acquisition remains restricted while final customer acceptance is in progress.</p>
         <p class="meta">Windows 11 &#183; Free forever &#183; Pro US$39.99 one-time upgrade</p>
       </aside>
     </div>
@@ -106,7 +107,7 @@
         <ul>
           <li><strong>An integration from Microsoft or your AI provider.</strong> Microsoft 365 Copilot, Claude for Outlook and ChatGPT&#8217;s Outlook apps each connect to Outlook in their own way. What they can do depends on your plan, your account type and your organisation&#8217;s settings. If one of them supports your accounts and your organisation permits it, it may be all you need.</li>
           <li><strong>A different email client with AI built in.</strong> These replace Outlook as the place where you read and write mail.</li>
-          <li><strong>A bridge to the Outlook you already have.</strong> ReplyPort takes this approach. Outlook Classic and its accounts stay as they are. Your AI works with copies, in your Dropbox, of the mail you approve, and ReplyPort turns its replies into ordinary Outlook drafts.</li>
+          <li><strong>A bridge to the Outlook you already have.</strong> ReplyPort takes this approach. Outlook Classic and its accounts stay as they are. Your AI works with approved mail copies kept on your PC by default, through a secure relay. ReplyPort creates ordinary Outlook drafts. Dropbox is optional.</li>
         </ul>
       </section>
 
@@ -115,7 +116,7 @@
         <ul>
           <li>You use Outlook Classic on a Windows PC you control.</li>
           <li>You keep two or more accounts there, such as work, clients, a university or personal mail, and want one AI conversation across them. See <a class="link" href="../ai-multiple-outlook-accounts/">AI across multiple Outlook accounts</a>.</li>
-          <li>You already use Claude, ChatGPT or another assistant that can read and create files in Dropbox, and would rather not add another AI subscription.</li>
+          <li>You already use Claude, ChatGPT or another compatible assistant with remote MCP support. ReplyPort does not provide an AI subscription.</li>
           <li>You do not want an Outlook add-in, and want every draft to wait in Outlook until you send it.</li>
         </ul>
         <p>It is not a fit if you use New Outlook, Outlook on the web, a Mac or a phone only, if you want email sent automatically, or if you need centrally managed deployment for a team.</p>
@@ -128,7 +129,8 @@
           <li><strong>Summarise and triage:</strong> &#8220;What needs my attention?&#8221; or &#8220;What changed on this project this week?&#8221;</li>
           <li><strong>Reply and reply all</strong> to a message, using Outlook&#8217;s own reply in the account that received it.</li>
           <li><strong>Write new messages</strong> from the account you name, to exact addresses.</li>
-          <li><strong>Attach exact files to drafts</strong>, such as a PDF or an Office document. ReplyPort checks each file and confirms the attachment in Outlook.</li>
+          <li><strong>Forward messages</strong> using native Outlook Forward, including original attachments.</li>
+          <li>Optional Dropbox mode supports approved attachment copying and staging. Direct mode cannot transfer attachment files between AI and Outlook.</li>
           <li><strong>Prepare several drafts in one request</strong>, each reported separately.</li>
         </ul>
         <figure class="shot">
@@ -147,7 +149,7 @@
         <h2>What it cannot do</h2>
         <ul>
           <li>Send email. ReplyPort has no send function of any kind; you send from Outlook.</li>
-          <li>Search mail older than your selected 90-day, 12-month or 24-month history period, or Deleted Items, Junk Email, shared mailboxes, PST files and Online Archive.</li>
+          <li>Search outside your approved folders or history window. Free includes one mailbox, 30 days and Inbox/Sent Items. Pro includes multiple mailboxes, 30 days, 90 days, 12 months or 24 months and approved custom folders. Deleted Items, Junk Email, Drafts, Outbox, PST files and Online Archive are excluded.</li>
           <li>Format draft text. Your AI writes plain text; the account&#8217;s signature keeps its own formatting.</li>
         </ul>
         <p>The <a class="link" href="../docs/#status">feature status table</a> in the documentation lists what the current release supports.</p>
@@ -155,8 +157,8 @@
 
       <section id="data">
         <h2>Where your mail goes</h2>
-        <p>ReplyPort&#8217;s connection to Outlook runs on your PC and does not use an Outlook add-in or Microsoft Graph. To let your AI read mail, the current version copies recent mail from the accounts you approve into a ReplyPort folder in your Dropbox. Your AI reads those copies and leaves draft requests there; ReplyPort checks each request on your PC before creating the draft.</p>
-        <p>Dropbox and your AI provider process the copied mail under their own terms. Messages marked Personal, Private or Confidential, and encrypted messages, are not copied. Details are in the <a class="link" href="../privacy/">Privacy policy</a>.</p>
+        <p>ReplyPort’s Outlook integration runs on your PC. Direct mode keeps approved mail copies locally. Your paired AI uses an authenticated HTTPS MCP service that relays requests and results to the PC; it does not maintain a hosted mail mirror. Optional Dropbox mode synchronizes approved copies to your dedicated App Folder.</p>
+        <p>Your AI provider processes returned information under its own terms, and Dropbox does so if that optional route is selected. Messages marked Personal, Private or Confidential, and encrypted messages, are not copied. Details are in the <a class="link" href="../privacy/">Privacy policy</a>.</p>
       </section>
 
       <section id="requirements">
@@ -164,10 +166,10 @@
         <ul>
           <li>Windows 11 on an x64 PC where you can install apps from the Microsoft Store.</li>
           <li>Outlook Classic with your accounts already set up, open while drafts are created.</li>
-          <li>The Dropbox desktop app, signed in on the same PC.</li>
-          <li>An AI assistant connected to that same Dropbox account, with permission to read and create files there, such as ChatGPT, ChatGPT Work, Codex, Claude, Claude Cowork or Claude Code.</li>
+          <li>Dropbox Desktop is required only if you choose optional Dropbox mode.</li>
+          <li>A compatible AI assistant with custom remote MCP support (tested with ChatGPT and Claude). Check your account or workspace permissions.</li>
         </ul>
-        <p class="guide-callout">Use ReplyPort only if your organisation permits copying this mail to Dropbox and using it with your AI service. ReplyPort does not need an Outlook add-in, but your organisation&#8217;s device, Dropbox and AI-use policies still apply.</p>
+        <p class="guide-callout">Use ReplyPort only where your organisation permits local copying and the external AI service you choose. Its Dropbox policies also apply if you select optional Dropbox setup.</p>
         <p>After installing, the <a class="link" href="../connect/">AI connection guide</a> explains the current connection options.</p>
       </section>
     </article>

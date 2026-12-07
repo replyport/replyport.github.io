@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect an AI to ReplyPort</title>
-<meta name="description" content="Connect ChatGPT, Claude or another MCP-compatible AI to ReplyPort using the same Dropbox account.">
+<meta name="description" content="Connect ChatGPT, Claude or another compatible MCP app directly to ReplyPort on your Windows PC. Dropbox is optional.">
 <link rel="canonical" href="https://replyport.github.io/connect/">
 <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
@@ -63,7 +63,8 @@
         <ul>
           <li>Install ReplyPort and open Outlook Classic.</li>
           <li>Keep ReplyPort and Outlook Classic running for live updates and unsent drafts.</li>
-          <li>When OAuth asks, sign in to the same Dropbox account used by ReplyPort.</li>
+          <li>Choose the default direct connection during first run, or explicitly choose Dropbox.</li>
+          <li>Approve the matching AI pairing on your PC. Keep pairing and lost-PC codes private.</li>
         </ul>
       </aside>
     </div>
@@ -75,24 +76,25 @@
       <a href="#provider-listings">Connect your AI</a>
       <a href="#readiness">When to test Search</a>
       <a href="#advanced-setup">More connection options</a>
+      <a href="#connection-help">Troubleshooting</a>
     </nav>
 
     <article class="guide-copy">
       <section id="provider-listings">
         <h2>Choose your AI assistant</h2>
-        <p>Use the connection option shown in the AI app you already use. You will review the server and approve access with that provider.</p>
+        <p>Open ReplyPort’s Connect your AI screen or use the buttons below. The same production server supports both connection types. Your AI account or workspace must permit custom connectors; a public directory listing is not required.</p>
         <div class="ai-grid" aria-label="Connect ReplyPort to an AI assistant">
           <article class="ai-card" aria-labelledby="chatgpt-connect-title">
             <div class="ai-card__head"><h3 id="chatgpt-connect-title">ChatGPT</h3></div>
             <p>Search approved Outlook mail and prepare unsent drafts.</p>
             <button class="btn" id="connect-chatgpt" type="button">Connect to ChatGPT</button>
-            <p class="guide-source">Opens Plugins and copies the ReplyPort server URL. Choose Add → Add custom MCP server, paste the URL, enter ReplyPort as the name, keep OAuth and follow the sign-in steps.</p>
+            <p class="guide-source">Opens Plugins and copies the server URL. Choose Add → Add custom MCP server, paste the URL, name it ReplyPort and keep OAuth. If ReplyPort is already registered, reconnect the existing app instead of adding another.</p>
           </article>
           <article class="ai-card" aria-labelledby="claude-connect-title">
             <div class="ai-card__head"><h3 id="claude-connect-title">Claude</h3></div>
             <p>Search approved Outlook mail and prepare unsent drafts.</p>
             <button class="btn" id="connect-claude" type="button">Connect to Claude</button>
-            <p class="guide-source">Opens the custom connector form with ReplyPort’s name and URL filled in. Review the details, add the connector and connect through Dropbox.</p>
+            <p class="guide-source">Opens Claude’s custom connector form. Review and add ReplyPort, or find the existing production connector under Plugins / Your plugins if the URL is already registered.</p>
           </article>
         </div>
         <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
@@ -103,11 +105,12 @@
             <button class="copy-button" id="copy-chatgpt-server-url" type="button">Copy server URL</button>
           </div>
         </div>
-        <p class="guide-callout">✓ Only approved mail. No automatic sending. You review and approve the connection with your AI provider.</p>
+        <p class="guide-callout">Only approved mail. No automatic sending. Approve the AI connection and the mail scope separately. Direct mode retains original attachments in native forwards but cannot transfer attachment files to or from the AI.</p>
         <ol class="guide-steps" id="readiness" role="list">
-          <li class="guide-step"><div><h3>Connect your AI</h3><p>Finish the provider’s sign-in and consent steps. Use the same Dropbox account that ReplyPort uses.</p></div></li>
+          <li class="guide-step"><div><h3>Start sign-in</h3><p>Connect the custom server in your AI app. On ReplyPort’s sign-in page, choose Pair with my PC for direct mode, or authorize the same Dropbox account only if your installation uses Dropbox.</p></div></li>
+          <li class="guide-step"><div><h3>Pair your PC</h3><p>In direct mode, return to ReplyPort when the sign-in page requests a code. Open <strong>Connect your AI → More connection options → Pair your AI (show pairing code)…</strong>, then <strong>Show pairing code</strong>. Enter the code on the ReplyPort sign-in page. Verify the matching number and the intended AI app / return website on the local approval prompt before approving. Deny unexpected requests. Save the separate lost-PC code securely if shown; never share it or your pairing code in chat.</p></div></li>
           <li class="guide-step"><div><h3>Wait until your mailbox is up to date</h3><p>You can connect while mail synchronizes. Keep ReplyPort and Outlook Classic running, and wait until Control Centre says <strong>Up to date</strong> before trying Search.</p></div></li>
-          <li class="guide-step"><div><h3>Test your connection</h3><p>Ask your AI to find your three most recent Outlook emails. This is a read-only test. ReplyPort can create unsent Outlook drafts for you to review; it cannot send email.</p></div></li>
+          <li class="guide-step"><div><h3>Test your connection</h3><p>Open a fresh chat with the production ReplyPort connector enabled. Ask it to search for one harmless known subject or a unique nonexistent phrase. Check coverage. This is read-only; no draft or send is needed.</p></div></li>
         </ol>
       </section>
 
@@ -117,12 +120,13 @@
           <p>Start by checking the options actually shown in your AI app. Features can roll out before subscription documentation is updated. Discuss account or plan restrictions only if the custom connection is genuinely unavailable there.</p>
           <h3>Let your AI guide you</h3>
           <p>Copy these instructions into a new AI chat for help connecting ReplyPort.</p>
-          <textarea class="instruction" id="ai-setup-prompt" rows="8" readonly>Help me connect ReplyPort (RP) to the AI app I am using. First check the interface and connection options actually available to me; feature rollouts can precede subscription documentation.
-ReplyPort searches and reads only Outlook mail I approved and creates unsent Outlook drafts for me to review. It cannot send mail. Keep ReplyPort and Outlook Classic running.
-Use the current custom remote MCP option. Server URL: https://mcp.replyport.workers.dev/mcp
-Authentication: OAuth with automatic client registration and PKCE. No client ID, client secret or API key is needed. In Outlook email requests, RP means ReplyPort; unrelated uses of RP do not invoke it.
-Sign in to the same Dropbox account ReplyPort uses and review and approve the requested ReplyPort App Folder access. Do not ask for my password, tokens or email content.
-I can configure the connection while mail synchronizes. Do not test Search until ReplyPort Control Centre says the mailbox is Up to date. Then guide me through one harmless read-only Search. Discuss plans only if this route is genuinely unavailable in the interface I can access; do not provide a plan comparison unless I ask.</textarea>
+          <textarea class="instruction" id="ai-setup-prompt" rows="12" readonly>Help me connect ReplyPort (RP) to my current AI app. Check the actual connector options in my account or workspace.
+ReplyPort searches approved Outlook Classic mail and creates unsent drafts only. Keep ReplyPort running; Outlook Classic is needed for fresh copying and drafting.
+Custom remote MCP server: https://mcp.replyport.workers.dev/mcp
+Use OAuth with automatic client registration and PKCE; no client ID, client secret or API key is needed. Reuse an existing ReplyPort connector at this URL.
+If my installation uses direct mode, choose Pair with my PC. Guide me to Connect your AI &gt; More connection options &gt; Pair your AI (show pairing code) &gt; Show pairing code. I enter the code on the ReplyPort sign-in page and verify the matching number and intended AI provider in the local approval prompt. Never ask me to share pairing or lost-PC codes, passwords, tokens or private mail.
+Only if my installation uses Dropbox, authorize the same Dropbox account and its dedicated App Folder. Do not propose changing connection type in place; that requires fresh setup.
+Wait for mailbox readiness, then guide one harmless read-only Search. If an older chat cannot access the connected plugin, try a fresh chat with ReplyPort enabled. Do not create a draft or send during setup. Discuss provider plan restrictions only if needed.</textarea>
           <div class="instruction-actions">
             <button class="copy-button" id="copy-ai-setup-prompt" type="button">Copy setup instructions</button>
           </div>
@@ -132,12 +136,22 @@ I can configure the connection while mail synchronizes. Do not test Search until
             <input class="instruction" id="mcp-endpoint" type="url" value="https://mcp.replyport.workers.dev/mcp" readonly>
             <button class="btn btn--secondary" id="copy-mcp-endpoint" type="button">Copy server URL</button>
           </div>
-          <p>In your AI app’s Plugins or Connectors settings, choose its custom remote MCP option, paste the URL and follow the provider’s authentication and consent steps. Claude’s sign-in screen may discard prefilled connector details; if so, reopen the Connect to Claude button above after signing in.</p>
-          <h3>Connect using Dropbox directly</h3>
-          <p>If your AI cannot connect to ReplyPort directly, or you prefer to use its Dropbox connector, open <strong>Connect your AI → More connection options → Connect using Dropbox directly</strong> in Control Centre.</p>
+          <p>In your AI app’s Plugins or Connectors settings choose custom remote MCP, paste the URL and use OAuth. Leave client ID, secret and API key fields empty if asked. If Claude’s sign-in discards the prefilled details, reopen Connect to Claude after signing in. Reuse an existing connector registered at this URL.</p>
+          <h3>Optional Dropbox setup</h3>
+          <p>For installations configured with Dropbox, use the same MCP endpoint with Dropbox authorization, or your AI’s own Dropbox connector with read and create-file permissions. This does not switch a direct installation into Dropbox mode. Changing connection type requires a fresh installation and setup.</p>
           <p><a class="btn btn--secondary" href="../setup/">View detailed setup guide</a></p>
-          <p class="guide-source">On older ReplyPort versions, look for Other AI assistants and advanced setup, then Dropbox compatibility setup.</p>
+          <p class="guide-source">The compatibility guide applies only to Dropbox-configured installations.</p>
         </details>
+      </section>
+      <section id="connection-help">
+        <h2>Connection troubleshooting</h2>
+        <dl class="guide-help">
+          <div><dt>Pairing code or approval expired</dt><dd>Start a new sign-in and show a fresh code. Codes are single-use and expire. Approve only your own intended connection.</dd></div>
+          <div><dt>Connected, but ReplyPort is missing in a chat</dt><dd>Check the production plugin and enable it in a fresh chat. Reconnect only if sign-in needs renewal; do not create duplicate or staging connectors.</dd></div>
+          <div><dt>PC offline, paused or mailbox not ready</dt><dd>Open ReplyPort from Start, check internet access and tray status, resume automatic work if paused and wait for readiness. Outlook Classic must be open for fresh copies and drafts. Direct mode does not queue new work in the cloud while the PC is unreachable.</dd></div>
+          <div><dt>Temporary startup error</dt><dd>Allow initialization and mailbox permission publication to finish, then retry a read-only search. For a submitted draft, check the existing receipt instead of creating another.</dd></div>
+          <div><dt>Disconnect an AI</dt><dd>Use Pair your AI to remove the selected app or all pairings, and remove unused AI connectors. See <a class="link" href="../docs/#recovery">recovery guidance</a>.</dd></div>
+        </dl>
       </section>
     </article>
   </div>

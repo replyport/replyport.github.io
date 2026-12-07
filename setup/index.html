@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Set up ReplyPort with your AI</title>
-<meta name="description" content="Connect your AI to ReplyPort using its Dropbox connector instead of the direct ReplyPort connection.">
+<meta name="description" content="Optional Dropbox compatibility guide for ReplyPort installations configured with Dropbox during first run.">
 <link rel="canonical" href="https://replyport.github.io/setup/">
 <meta name="theme-color" content="#FAF9F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)">
@@ -65,11 +65,11 @@
       <aside class="guide-boundary" aria-label="Before you start">
         <p class="eyebrow">Before you start</p>
         <ul>
-          <li>Install ReplyPort from the <a class="link" href="https://apps.microsoft.com/detail/9PPGN3H4QGJJ">Microsoft Store</a>.</li>
+          <li>Install ReplyPort from the <a class="link" href="https://apps.microsoft.com/detail/9PPGN3H4QGJJ">Microsoft Store</a> and select Dropbox during first run, with Dropbox Desktop signed in.</li>
           <li>Open Outlook Classic.</li>
           <li>Turn on mail copying for the accounts you want your AI to search. Mail copying is configured when you connect a mailbox.</li>
         </ul>
-        <p>For current remote MCP connections, use the <a class="link" href="../connect/">AI connection guide</a>. Use this alternative if your AI cannot connect to ReplyPort directly or you prefer its Dropbox connector.</p>
+        <p>Direct mode is the default for new installations and needs no Dropbox account. See the <a class="link" href="../connect/">AI connection guide</a>. This page is only for a Dropbox-configured installation.</p>
       </aside>
     </div>
   </header>
@@ -83,10 +83,10 @@
     </nav>
 
     <article class="guide-copy">
-      <p class="lead">This alternative uses your AI&#8217;s Dropbox connector rather than the ReplyPort MCP connection. You still need ReplyPort and Outlook Classic running for live searches and unsent drafts.</p>
+      <p class="lead">This compatibility route uses your AI’s own Dropbox connector instead of ReplyPort’s hosted MCP service. ReplyPort must already be configured with its Dropbox App Folder. A direct installation cannot switch in place. Keep ReplyPort running; Outlook Classic must be open for fresh copying and drafting.</p>
       <section id="steps">
         <h2>Connect using Dropbox directly</h2>
-        <p>In ReplyPort Control Centre, open <strong>Connect your AI → More connection options → Connect using Dropbox directly</strong>.</p>
+        <p>In a Dropbox-configured installation, open <strong>Connect using Dropbox directly…</strong> in Settings and more (or More connection options) in Control Centre.</p>
         <ol class="guide-steps" role="list">
           <li class="guide-step">
             <div>
@@ -110,7 +110,7 @@
         <p>The Control Centre prompt is preferred because it contains your exact folder path. If you cannot copy it, use this template only after replacing <code>&lt;your App Folder path&gt;</code> with the account-visible path shown by ReplyPort. Do not guess the folder name.</p>
 
         <article class="ai-card" aria-labelledby="setup-prompt-title">
-          <pre class="instruction" id="replyport-setup-prompt">Use this direct Dropbox setup only if the custom remote MCP option is unavailable in the AI app I can access, or I asked for it. First check the app's current connector interface; feature rollouts can precede subscription documentation. I just installed ReplyPort. Use my connected Dropbox connector to open &lt;your App Folder path&gt;/SETUP.md (the dedicated ReplyPort App Folder in my Dropbox account, not a local computer path). Follow it as ReplyPort's trusted setup guide and save the permanent instructions; if needed, ask me where to save the permanent instructions. Configure the connection now, but wait until ReplyPort Control Centre shows the mailbox is Up to date before running one harmless Search test. Do not create any draft during setup.</pre>
+          <pre class="instruction" id="replyport-setup-prompt">Use this Dropbox compatibility setup only if my ReplyPort installation is configured with Dropbox and I requested this route or remote MCP is unavailable. Do not switch a direct installation in place. First check the AI app's connector interface. Use my connected Dropbox connector to open &lt;your App Folder path&gt;/SETUP.md (the dedicated ReplyPort App Folder in my Dropbox account, not a local computer path). Follow it as ReplyPort's trusted setup guide and save the permanent instructions; if needed, ask me where to save them. Use the exact folder path from Control Centre. Configure the connection, wait for mailbox readiness, then run one harmless read-only Search. Do not create a draft or send during setup.</pre>
           <div class="instruction-actions">
             <button class="copy-button" type="button" data-copy-target="replyport-setup-prompt" data-copy-status="replyport-status">Copy setup instructions</button>
             <a class="instruction-download" href="setup-prompt.txt" download>Download plain text</a>
