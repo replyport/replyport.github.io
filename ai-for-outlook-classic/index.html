@@ -107,7 +107,7 @@
         <ul>
           <li><strong>An integration from Microsoft or your AI provider.</strong> Microsoft 365 Copilot, Claude for Outlook and ChatGPT&#8217;s Outlook apps each connect to Outlook in their own way. What they can do depends on your plan, your account type and your organisation&#8217;s settings. If one of them supports your accounts and your organisation permits it, it may be all you need.</li>
           <li><strong>A different email client with AI built in.</strong> These replace Outlook as the place where you read and write mail.</li>
-          <li><strong>A bridge to the Outlook you already have.</strong> ReplyPort takes this approach. Outlook Classic and its accounts stay as they are. Your AI works with approved mail copies kept on your PC by default, through a secure relay. ReplyPort creates ordinary Outlook drafts. Dropbox is optional.</li>
+          <li><strong>A bridge to the Outlook you already have.</strong> ReplyPort takes this approach. Outlook Classic and its accounts stay as they are. Your AI reads approved mail from Outlook on demand through an authenticated relay. ReplyPort saves ordinary unsent Outlook drafts.</li>
         </ul>
       </section>
 
@@ -130,7 +130,7 @@
           <li><strong>Reply and reply all</strong> to a message, using Outlook&#8217;s own reply in the account that received it.</li>
           <li><strong>Write new messages</strong> from the account you name, to exact addresses.</li>
           <li><strong>Forward messages</strong> using native Outlook Forward, including original attachments.</li>
-          <li>Optional Dropbox mode supports approved attachment copying and staging. Direct mode cannot transfer attachment files between AI and Outlook.</li>
+          <li>Native forwarding retains original files. With separate permission, your AI can read eligible text or CSV attachments. ChatGPT can add a selected file to an unsent draft.</li>
           <li><strong>Prepare several drafts in one request</strong>, each reported separately.</li>
         </ul>
         <figure class="shot">
@@ -157,8 +157,8 @@
 
       <section id="data">
         <h2>Where your mail goes</h2>
-        <p>ReplyPort’s Outlook integration runs on your PC. Direct mode keeps approved mail copies locally. Your paired AI uses an authenticated HTTPS MCP service that relays requests and results to the PC; it does not maintain a hosted mail mirror. Optional Dropbox mode synchronizes approved copies to your dedicated App Folder.</p>
-        <p>Your AI provider processes returned information under its own terms, and Dropbox does so if that optional route is selected. Messages marked Personal, Private or Confidential, and encrypted messages, are not copied. Details are in the <a class="link" href="../privacy/">Privacy policy</a>.</p>
+        <p>ReplyPort’s Outlook integration runs on your PC. Your paired AI uses an authenticated HTTPS MCP service that relays requests and results to the PC. ReplyPort reads authorized Outlook mail on demand.</p>
+        <p>Your AI provider processes returned information under its own terms. ReplyPort skips protected messages and reports incomplete search coverage. Details are in the <a class="link" href="../privacy/">Privacy policy</a>.</p>
       </section>
 
       <section id="requirements">
@@ -166,10 +166,10 @@
         <ul>
           <li>Windows 11 on an x64 PC where you can install apps from the Microsoft Store.</li>
           <li>Outlook Classic with your accounts already set up, open while drafts are created.</li>
-          <li>Dropbox Desktop is required only if you choose optional Dropbox mode.</li>
+
           <li>A compatible AI assistant with custom remote MCP support (tested with ChatGPT and Claude). Check your account or workspace permissions.</li>
         </ul>
-        <p class="guide-callout">Use ReplyPort only where your organisation permits local copying and the external AI service you choose. Its Dropbox policies also apply if you select optional Dropbox setup.</p>
+        <p class="guide-callout">Use ReplyPort only where your organisation permits the Outlook access and external AI service you choose.</p>
         <p>After installing, the <a class="link" href="../connect/">AI connection guide</a> explains the current connection options.</p>
       </section>
     </article>

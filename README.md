@@ -18,8 +18,8 @@ index.html                 the home page
 ai-multiple-outlook-accounts/index.html   landing page: AI across several Outlook accounts
 ai-for-outlook-classic/index.html         landing page: ways to use AI with Outlook Classic
 connect/index.html         current AI connection guide
-setup/index.html           optional Dropbox compatibility guide
-setup/*.txt                plain-text compatibility bootstrap downloads
+setup/index.html           setup entry point
+setup/*.txt                plain-text pairing instructions
 docs/index.html            technical documentation / product reference
 assets/site.css            the only stylesheet
 assets/measurement.js      launch attribution and optional OpenAI Ads measurement

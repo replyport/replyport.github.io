@@ -1,3 +1,1 @@
-ReplyPort uses direct PC pairing by default. For current MCP setup, use https://replyport.github.io/connect/ .
-
-For an installation already configured with the optional Dropbox App Folder, use https://replyport.github.io/setup/ and the exact setup prompt from Control Centre. Do not use older /MailBridge or Dropbox-root /ReplyPort instructions. This file is not the operating protocol.
+Use the current ReplyPort setup guide at https://replyport.github.io/connect/. Pair the AI with the PC running Outlook Classic and ReplyPort. Verify the connection with one read-only search. Leave all drafts unsent.

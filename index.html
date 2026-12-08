@@ -98,7 +98,7 @@
             <li>No send function</li>
             <li>Free plan; one-time Pro upgrade</li>
           </ul>
-          <p class="note" id="surfaces">Tested with ChatGPT and Claude through the direct ReplyPort connection. Other AI apps need compatible remote MCP support, or optional Dropbox setup.</p>
+          <p class="note" id="surfaces">Connect ChatGPT, Claude or another AI app that supports remote MCP and OAuth.</p>
         </div>
 
         <figure class="shot shot--hero">
@@ -108,7 +108,7 @@
           </picture>
           <figcaption class="shot__cap">
             <span class="shot__claim">Real drafts. Correct mailbox. You press Send.</span>
-            <span class="shot__note">Illustrative Outlook accounts. Each draft waits unsent in its own account. AI-selected attachments in this earlier example use Dropbox mode.</span>
+            <span class="shot__note">Illustrative Outlook accounts. Each draft waits unsent in its own account. Earlier product illustration.</span>
           </figcaption>
         </figure>
       </div>
@@ -153,7 +153,7 @@
           <p class="eyebrow eyebrow--wide">What you can do</p>
           <h2 class="h2">Three jobs across your accounts.</h2>
         </div>
-        <p class="lead">Ask in ordinary language. These examples use a university account and a personal account, with ChatGPT in the first and third and Claude in the second. These examples illustrate the workflow. The default connection now uses the PC directly, with Dropbox optional.</p>
+        <p class="lead">Ask in ordinary language. These examples use a university account and a personal account, with ChatGPT in the first and third and Claude in the second. The examples illustrate the workflow. ReplyPort reads eligible mail directly in Outlook when you ask.</p>
       </div>
 
       <div class="jobs">
@@ -179,7 +179,7 @@
           <div class="job__text">
             <span class="job__num">02</span>
             <h3 class="job__title">Find it, whichever account received it</h3>
-            <p class="job__body">You do not need to remember which mailbox a message went to. Your AI uses ReplyPort to search approved mail across enabled accounts and opens the copied message before reporting back. Ask for a reply and the draft is created in the account that received the original.</p>
+            <p class="job__body">You do not need to remember which mailbox a message went to. Your AI uses ReplyPort to search approved mail across enabled accounts and opens the Outlook message before reporting back. Ask for a reply and the draft is created in the account that received the original.</p>
             <blockquote class="job__prompt">&#8220;Using ReplyPort, find the email about the podcast invitation. Search across my enabled Outlook mailboxes and identify which account received it.&#8221;<cite>Example request</cite></blockquote>
           </div>
           <figure class="shot shot--chat shot--claude">
@@ -189,7 +189,7 @@
                 <img src="assets/screens/chat-find.jpg" width="940" height="1672" loading="lazy" alt="Illustrative, anonymised recreation of a real ReplyPort workflow in Claude, with Dropbox shown as the connection it used. Claude reports that the podcast invitation thread is in the University mailbox and that the Personal mailbox had no matching correspondence, then gives the subject, the dates and what each message in the thread was about.">
               </picture>
             </a>
-            <figcaption class="shot__note">Illustrative recreation of a real ReplyPort workflow, anonymised. Earlier example of the optional Dropbox workflow in Claude. <a href="assets/screens/chat-find.jpg">Open the full image</a>.</figcaption>
+            <figcaption class="shot__note">Illustrative recreation of a real ReplyPort workflow, anonymised. Earlier Claude example. <a href="assets/screens/chat-find.jpg">Open the full image</a>.</figcaption>
           </figure>
         </article>
 
@@ -320,7 +320,7 @@
         <li class="how-step">
           <span class="how-step__num">02</span>
           <h3 class="how-step__title">You choose what to share.</h3>
-          <p class="how-step__text">ReplyPort copies approved mail onto your PC by default. Dropbox is optional.</p>
+          <p class="how-step__text">Approve the accounts, folders and history your AI may access.</p>
           <span class="how-step__arrow" aria-hidden="true"></span>
         </li>
         <li class="how-step">
@@ -352,7 +352,7 @@
           <p class="eyebrow eyebrow--wide">Data flow</p>
           <h2 class="h2">What runs on your PC, and what does not.</h2>
         </div>
-        <p class="lead">Direct mode keeps approved mail copies on your PC. Requested content passes through ReplyPort’s hosted relay to your chosen AI provider; the relay is not a hosted mailbox database. Dropbox is optional.</p>
+        <p class="lead">Outlook reads approved mail on demand. Requested content passes through ReplyPort’s authenticated relay to the AI you pair.</p>
       </div>
       <div class="split">
         <div>
@@ -371,7 +371,7 @@
               <ul>
                 <li>Pair your AI with a one-time code and approve it on your PC. An authenticated outbound connection carries requests and results.</li>
                 <li>No permanent email mirror is kept by the relay. Your AI provider may retain information under its own policy.</li>
-                <li>With optional Dropbox setup, approved copies and requests synchronize through your dedicated App Folder instead.</li>
+
                 <li>Direct mode cannot transfer attachment files to or from the AI. Native forwarding preserves original attachments.</li>
               </ul>
             </div>
@@ -379,7 +379,7 @@
               <h3>With your AI</h3>
               <ul>
                 <li>Your assistant receives approved content and requests work through ReplyPort. It has no arbitrary access to your PC or Outlook.</li>
-                <li>Messages marked Personal, Private or Confidential, and encrypted messages, are not copied.</li>
+                <li>ReplyPort skips protected messages and reports incomplete search coverage.</li>
                 <li>Your AI provider&#8217;s terms and data policies apply.</li>
               </ul>
             </div>
@@ -391,7 +391,7 @@
             <source type="image/webp" srcset="assets/screens/control-centre-800.webp 800w, assets/screens/control-centre.webp 1256w" sizes="(max-width: 980px) 100vw, 520px">
             <img src="assets/screens/control-centre-800.png" srcset="assets/screens/control-centre-800.png 800w, assets/screens/control-centre.png 1256w" sizes="(max-width: 980px) 100vw, 520px" width="1256" height="1425" loading="lazy" alt="ReplyPort Control Centre showing ReplyPort running, Outlook Classic connected and storage, the ReplyPort folder in Dropbox, connected, with two example mailbox cards, University and Personal. Each card shows mail copying enabled, Include all mail folders and Include email attachments turned on, and both up to date.">
           </picture>
-          <figcaption class="shot__note">Earlier Control Centre illustration of optional Dropbox setup. Current direct mode shows mailbox readiness and pairing without Dropbox attachment-copy controls.</figcaption>
+          <figcaption class="shot__note">Earlier Control Centre illustration. The current version shows paired apps, Outlook permissions and activity.</figcaption>
         </figure>
       </div>
     </div>
@@ -413,7 +413,7 @@
           <ul class="requirements-list" role="list">
             <li>Windows 11 on an x64 PC where you can install apps from the Microsoft Store.</li>
             <li>Outlook Classic with your accounts already set up. It must be open for drafts to be created.</li>
-            <li>Dropbox Desktop is required only if you choose optional Dropbox mode.</li>
+
             <li>A compatible AI assistant with custom remote MCP support (tested with ChatGPT and Claude). Check your account or workspace permissions.</li>
           </ul>
         </div>
@@ -421,9 +421,9 @@
           <h3 class="usecase__title">Accounts and mail</h3>
           <ul class="requirements-list" role="list">
             <li>Tested with Microsoft 365 work or school accounts and personal Outlook.com accounts in Outlook Classic. IMAP, POP and on-premises Exchange accounts have not been verified.</li>
-            <li>Free includes one mailbox, 30 days and Inbox/Sent Items. Pro includes multiple mailboxes, 30 days, 90 days, 12 months or 24 months and approved custom folders. Deleted Items, Junk Email, Drafts, Outbox, shared mailboxes, PST files and Online Archive are not copied.</li>
+            <li>Free includes one mailbox, 30 days and Inbox/Sent Items. Pro includes multiple mailboxes, 30 days, 90 days, 12 months or 24 months and approved custom folders. Deleted Items, Junk Email, Drafts, Outbox, shared mailboxes, PST files and Online Archive are outside the supported scope.</li>
             <li>Shared or delegated mailboxes are not included unless they are set up as their own account.</li>
-            <li>Replies, Reply All, new messages and native Forward drafts. AI-selected attachment transfer is optional Dropbox only; direct mode retains original attachments in native forwards.</li>
+            <li>Save replies, Reply All, new messages and native forwards as unsent drafts. Forwarding retains original attachments. Separately approve reading eligible text or CSV files and adding a file selected in ChatGPT.</li>
           </ul>
         </div>
         <div class="col col--pad fit-col fit-col--no">
@@ -438,7 +438,7 @@
       </div>
       <div class="buy">
         <div class="buy__text">
-          <p>ReplyPort does not need an Outlook add-in, and you do not authorise it through Microsoft Graph. Your organisation’s device and AI-use policies still apply, as do its storage policies if you choose Dropbox.</p>
+          <p>ReplyPort does not need an Outlook add-in, and you do not authorise it through Microsoft Graph. Your organisation’s device and AI-use policies still apply.</p>
           <p class="meta">Free forever &#183; Pro US$39.99 one-time upgrade &#183; Local prices shown in the Microsoft Store &#183; Updates through the Microsoft Store</p>
         </div>
         <div class="buy__actions">
@@ -470,7 +470,7 @@
           </details>
           <details>
             <summary>Does my email stay on my PC?</summary>
-            <p>Direct mode keeps rebuildable copies on your PC. Requested content passes through ReplyPort’s hosted relay to your AI provider, which may retain it. Optional Dropbox mode synchronizes approved copies to Dropbox. See <a href="#data">Data flow</a>.</p>
+            <p>ReplyPort reads eligible mail from Outlook on demand. Requested content passes through the relay to your AI provider, which may retain it. See <a href="#data">Data flow</a>.</p>
           </details>
           <details>
             <summary>Can ReplyPort send email?</summary>
